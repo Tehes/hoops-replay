@@ -464,9 +464,7 @@ HOOPS REPLAY
 
 /* Keeps content below the iOS status-bar blur in installed PWAs. */
 @media (display-mode: standalone) {
-	body {
-		padding-top: 32px;
-	}
+    /* Add app-specific styles for standalone mode as needed. */
 }
 
 @media (prefers-reduced-motion: reduce) {
