@@ -3,18 +3,20 @@
 This file defines **how AI agents must work in this repository**.\
 It is binding. When in doubt, choose the most conservative option and change less, not more.
 
-Before making changes, read [PROJECT.md](PROJECT.md) for the basketball model and its domain data
-contract. Use [README.md](README.md) for local setup and verification. Update PROJECT.md only when
-the basketball model or the domain interpretation of its source data changes or needs clarification.
-Product features, presentation, user interaction, implementation details, and implementation status
-do not belong in PROJECT.md.
+---
 
-Before investigating or changing replay heuristics, read the relevant sections of
-[heuristic-learnings.md](scripts/docs/heuristic-learnings.md), including for choreography,
-movement planning, formations, matchups, and interpretation of recorded events. After such work,
-update the relevant sections when transferable insights emerge, an approach is rejected, or an
-existing assessment changes. Follow that file's maintenance guidance and prefer regression tests
-for reproducible failures. Unrelated UI, copy, or technical changes do not require an update.
+## Project-Specific Guidelines
+
+- If a `GUIDELINES.md` exists in the repository root, read it before making changes.
+- Follow its project-specific rules, constraints and documentation requirements.
+  Read referenced documentation when relevant to the task.
+- Project-specific guidelines take precedence over general guidelines in this file.
+- Keep `AGENTS.md` identical across projects using the Starting Template.
+  Put project-specific additions in `GUIDELINES.md`.
+- If recurring project-specific rules, constraints or workflows emerge, proactively suggest
+  creating a `GUIDELINES.md`. Explain its purpose and proposed contents, and obtain approval
+  before creating it.
+- Do not create a `GUIDELINES.md` by default or solely to duplicate existing documentation.
 
 ---
 
@@ -159,6 +161,7 @@ Avoid:
 ## CSS Conventions
 
 - Prefer **CSS custom properties** for colors, spacing, shadows, timing
+- Always use `rem` for explicit font sizes
 - Respect `prefers-color-scheme` when present
 - **Scoped selectors over prefix inflation**
   - Prefer `#container .item` over BEM-style prefixes like `block__element`
@@ -453,7 +456,8 @@ When making changes, always provide:
 - **App icon** — Design `app-icon.svg` for home screens and launchers. Extend an opaque background
   to all four edges. Keep essential details inside a centered circle with a diameter of 80% of
   the icon width so different system masks can crop the edges safely. Export both app PNGs from
-  this SVG at the sizes listed in the [README](README.md#favicons-and-app-icons).
+  this SVG at the sizes listed in the
+  [Starting Template README](https://github.com/Tehes/startingTemplate/blob/master/README.md#favicons-and-app-icons).
 
 ---
 
