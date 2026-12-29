@@ -131,7 +131,7 @@ Deno.test("recorded defensive lane violations constrain existing advances in bot
 	for (const league of ["nba", "wnba"]) {
 		for (const side of ["left", "right"]) {
 			for (const seconds of [8, 17]) {
-				for (const defenderId of [1, 5]) {
+				for (const defenderId of [1, 4, 5]) {
 					const data = scenario(league, side, seconds, defenderId);
 					const source = JSON.stringify(data);
 					const replay = compileReplay(data);
@@ -196,7 +196,25 @@ Deno.test("recorded defensive lane violations constrain existing advances in bot
 			}
 		}
 	}
-	assert(kinds.has("pass-and-help") && kinds.has("help-and-recover"), "missing distinct ball-control contexts");
+	assert(kinds.has("missed-follow") && kinds.has("pass-and-help") && kinds.has("help-and-recover"),
+		"missing a defensive help context");
+});
+
+Deno.test("a deep starting position leaves room for a controlled drive before defensive help", () => {
+	for (const league of ["nba", "wnba"]) {
+		for (const side of ["left", "right"]) {
+			const data = scenario(league, side, 15, 4);
+			Object.assign(data.actions[4], { x: side === "left" ? 83 : 17, y: 90 });
+			const replay = compileReplay(data);
+			const scene = replay.scenes[1];
+			const plan = scene.defensiveThreeSeconds;
+			const direction = attackDirection(data, 2, 1);
+			assert(plan?.kind === "help-and-recover", "deep handler lost the drive and help");
+			const step = (plan.probe.x - plan.origin.x) * direction;
+			assert(step >= 0 && step < 1, "the initial probe used up the driving space");
+			assertHelpCause(replay, scene, direction);
+		}
+	}
 });
 
 Deno.test("defensive lane counting respects control, frontcourt, shooting, guarding and leaving the lane", () => {

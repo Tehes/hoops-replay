@@ -1236,14 +1236,22 @@ function planDefensiveHelp(state, scene, direction) {
 		: [handlerId];
 	for (const driverId of drivers) {
 		const origin = state.positions[driverId];
+		const depth = direction === 1 ? origin.x : 94 - origin.x;
+		const driveDepth = Math.min(81.75, Math.max(depth + 5, 75.75));
+		// Near the basket, probe more laterally to leave three feet for the actual drive.
+		const probeDepth = Math.min(depth + 1, driveDepth - 3);
+		if (probeDepth < depth) {
+			continue;
+		}
 		const preferredSide = origin.y < 25 ? 1 : -1;
 		for (const side of [preferredSide, -preferredSide]) {
-			const probe = { x: origin.x + direction, y: Math.max(8, Math.min(42, origin.y + side * 7)) };
-			const depth = direction === 1 ? origin.x : 94 - origin.x;
-			const drive = { x: direction === 1 ? Math.min(81.75, Math.max(depth + 5, 75.75))
-				: 94 - Math.min(81.75, Math.max(depth + 5, 75.75)), y: Math.max(15, Math.min(35, probe.y)) };
+			const probe = {
+				x: direction === 1 ? probeDepth : 94 - probeDepth,
+				y: Math.max(8, Math.min(42, origin.y + side * 7)),
+			};
+			const drive = { x: direction === 1 ? driveDepth : 94 - driveDepth, y: Math.max(15, Math.min(35, probe.y)) };
 			const help = { x: (drive.x + hoop.x) / 2, y: (drive.y + hoop.y) / 2 };
-			if (!insideCourt(probe) || !insideCourt(drive) || (drive.x - probe.x) * direction < 3 ||
+			if (!insideCourt(probe) || !insideCourt(drive) ||
 				!isInOffensiveLane(help, direction) || Math.hypot(help.x - origin.x, help.y - origin.y) < 6 ||
 				!clear(help, [driverId], 6) ||
 				![[origin, probe], [probe, drive]].every(([from, to]) => [0.25, 0.5, 0.75, 1].every((u) =>

@@ -1,6 +1,7 @@
 import { getInteriorScore, getMatchupCost, getPlayerRole } from "../js/replay-profiles.js";
 import { getDriveStart } from "../js/replay-shots.js";
 import { loadPlayerStatistics, loadRosterPositions } from "../js/replay-data.js";
+import { compileReplay } from "../js/replay-engine.js";
 
 function assert(value, message) {
 	if (!value) {
@@ -106,6 +107,28 @@ Deno.test("body measurements resolve similar interior roles without inventing mi
 		"missing body measurements were estimated",
 	);
 	assert(getMatchupCost(larger, larger) < getMatchupCost(smaller, larger), "size mismatch was ignored");
+});
+
+Deno.test("two available centers keep both post roles when their profile ranking changes", () => {
+	for (const [first, second] of [[200, 212], [212, 200]]) {
+		const teams = [1, 2].map((id) => ({
+			id,
+			home: id === 1,
+			players: ["PG", "G", "G", "C-F", "C-F"].map((position, slot) => ({
+				id: id * 10 + slot,
+				position,
+				starter: true,
+				heightCm: [190, 190, 195, first, second][slot],
+			})),
+		}));
+		const actions = [{
+			actionNumber: 1, orderNumber: 1, period: 1, clock: "PT11M45S", teamId: 1, personId: 10,
+			actionType: "turnover", subType: "lost ball", qualifiers: [], scoreHome: "0", scoreAway: "0",
+		}];
+		const { formation } = compileReplay({ gameId: "0022600007", teams, actions }).scenes[0];
+		assert(formation.interiorIds.includes(13) && formation.interiorIds.includes(14), "lost a post role");
+		assert(formation.interiorId === (first > second ? 13 : 14), "lineup order overrode the stronger profile");
+	}
 });
 
 Deno.test("shooting tendency needs attempt volume as well as accuracy and respects sample size", () => {

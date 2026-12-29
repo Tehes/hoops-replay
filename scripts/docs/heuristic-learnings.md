@@ -82,6 +82,12 @@ kenntlich, statt einen ursachenlosen Lauf zu ergänzen. Technische Zeit-, Kausal
 Seeking-Prüfungen belegen weder die tatsächliche Aktion noch vollständige Basketballplausibilität;
 die visuelle Nutzerabnahme des neuen Kandidaten steht aus.
 
+Bei einem tiefen Startpunkt kann ein fester Vorwärtsschritt zum Antäuschen den Platz für den
+eigentlichen Drive verbrauchen. Die erste Bewegung darf stärker seitlich verlaufen, solange der
+anschließende Zug zum Korb erkennbar bleibt und der Helfer zwischen Ball und Korb Platz hat.
+Der Pfiff belegt den Verstoß. Welche Hilfebewegung ihn plausibel erklärt, hängt von den aktuellen
+Matchups und freien Wegen ab. Einzelne Varianten lassen sich mit festen Aufstellungen absichern.
+
 Grundlage: WABC Level 1, Team 1.1.7–1.1.8, sowie NBA-/WNBA-Regel 10, Abschnitt VII.
 Coaching-Prinzipien belegen keine tatsächlichen Pässe oder Laufwege.
 
@@ -500,6 +506,10 @@ können hohe und tiefe Anspielräume kombinieren, sofern Abstände und belegte K
 Warteplätze bleiben außerhalb der Zone. Daraus folgen keine belegten Screens oder konkreten
 Spielsysteme. Fehlende Profile rechtfertigen keine erfundenen Körpermaße oder Spezialrollen;
 modellinterne Zuordnungskosten beweisen keine tatsächlichen Matchups.
+
+Bei zwei Centern können bereits kleine Änderungen der Saisonprofile die Reihenfolge der
+Innenrollen umkehren. Die erste Centerposition in der Aufstellung legt keinen Low Post fest.
+Bei der Prüfung zählt für jede besetzte Innenrolle der zugehörige hohe oder tiefe Anspielraum.
 
 Grundlagen: [WABC Level 1](https://assets.fiba.basketball/image/upload/documents-corporate-wabc-coaching-level-manuals-level-1-eng.pdf),
 Team 2.1.1 und 2.1.3 sowie Player 2.8.2, und

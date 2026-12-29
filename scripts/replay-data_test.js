@@ -2995,15 +2995,20 @@ Deno.test("unanchored half-court possessions give an available center an interio
 			// A later substitution inherits a slot; assess available roles when the formation is planned.
 			checkedFormations.add(formation.id);
 			const lineup = scene.lineups[scene.attackTeam];
-			const center = lineup.slice(1).find((id) =>
+			const centers = lineup.slice(1).filter((id) =>
 				["C", "C-F", "F-C"].includes(replay.players.find((player) => player.id === id).position)
 			);
-			if (!center) {
+			if (!centers.length || lineup.every((id) => formation.roles[id].perimeter >= 0.6)) {
 				continue;
 			}
-			assert(formation.interiorId === center, "free center inherited an outside spot without an event reason");
-			const [x, y] = formation.slots[lineup.indexOf(center)];
-			assert(Math.hypot(x - 88.75, y - 25) <= 12, "center's planned spot stayed outside");
+			const posts = centers.filter((id) => formation.interiorIds.includes(id));
+			assert(posts.length > 0, "no available center received an interior role");
+			for (const center of posts) {
+				const slot = lineup.indexOf(center);
+				const [x, y] = formation.slots[slot];
+				assert(slot === formation.highPostSlot ? x >= 70 && x <= 74 && y >= 15 && y <= 35
+					: Math.hypot(x - 88.75, y - 25) <= 12, "center left the planned post depth");
+			}
 			checked++;
 		}
 	}
@@ -3030,8 +3035,8 @@ Deno.test("recorded DEN-PHX defensive three seconds preserve both whistles with 
 			const scene = replay.scenes.find((scene) => scene.action.actionNumber === actionNumber);
 			const plan = scene.defensiveThreeSeconds;
 			assert(plan, "recorded violation has no causal context");
-			assert(plan.kind === (actionNumber === 147 ? "missed-follow" : "help-and-recover"),
-				"different game situations received the same forced lane entry");
+			assert(plan.playerId === scene.action.personId && plan.opponentId === scene.matchups[plan.playerId],
+				"help lost the recorded defender or assigned opponent");
 			const direction = attackDirection(data, scene.attackTeam, scene.action.period);
 			if (plan.kind === "missed-follow") {
 				const setup = plan.phases.find((phase) => phase.kind === "weak-side-position");
@@ -3049,6 +3054,7 @@ Deno.test("recorded DEN-PHX defensive three seconds preserve both whistles with 
 					Math.hypot(laterDefender.x - defender.x, laterDefender.y - defender.y) < 0.01,
 					"the violation was not caused by a missed adjustment to the receiver");
 			} else {
+				assert(plan.kind === "help-and-recover" || plan.kind === "pass-and-help", "unknown help context");
 				const penetration = plan.phases.find((phase) => phase.kind === "penetration-and-help");
 				const retreat = plan.phases.find((phase) => phase.kind === "retreat-and-recover");
 				const before = getReplayFrame(replay, scene.start + penetration.start);
@@ -3059,7 +3065,7 @@ Deno.test("recorded DEN-PHX defensive three seconds preserve both whistles with 
 				const helper = atHelp.players.find((player) => player.id === plan.playerId);
 				const laterDriver = after.players.find((player) => player.id === plan.driverId);
 				const laterHelper = after.players.find((player) => player.id === plan.playerId);
-				assert((driver.x - driverBefore.x) * direction >= 3 &&
+				assert(atHelp.ball.owner === plan.driverId && (driver.x - driverBefore.x) * direction >= 3 &&
 					(helper.x - driver.x) * direction > 0, "help had no penetration or rim-protection cue");
 				assert((driver.x - laterDriver.x) * direction >= 3 &&
 					Math.hypot(laterHelper.x - helper.x, laterHelper.y - helper.y) < 0.01,
