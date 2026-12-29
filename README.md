@@ -98,8 +98,10 @@ Loading games and player photos requires an internet connection.
 
 ### Backend
 
-`api/main.js` provides the following GET endpoints on Deno Deploy. NBA is the default;
-all endpoints also accept `?league=wnba`. Profile seasons use `YYYY-YY` for NBA and `YYYY` for WNBA.
+Hoops Replay shares a [Cloudflare Worker](https://github.com/Tehes/nba-spielplan/blob/master/api/README.md#hoops-replay)
+with NBA-Spielplan. Both apps reuse cached schedules, box scores and play-by-play data.
+The following GET endpoints use `https://nba-spielplan.tehes.workers.dev` as their base URL.
+NBA is the default. All endpoints also accept `?league=wnba`. Profile seasons use `YYYY-YY` for NBA and `YYYY` for WNBA.
 
 | Endpoint | Purpose | Parameters |
 | --- | --- | --- |
@@ -112,7 +114,7 @@ all endpoints also accept `?league=wnba`. Profile seasons use `YYYY-YY` for NBA 
 
 ### Replay checks
 
-Serve this directory with a local static server for browser development.
+For local browser checks, serve this directory at `http://127.0.0.1:5500`, an origin allowed by the Worker.
 All game data comes from the server; there are no bundled games or local fallbacks.
 Automatic selection tries up to three recent completed games if their feeds or replay validation fail.
 A schedule failure, no eligible games, or failure of all candidates shows a loading error.
@@ -139,7 +141,8 @@ without replacing or skipping them silently; any failure gives exit code 1.
 
 The JSONL output records the selected IDs, league, source, season, input hash, existing validation
 results and summary. Redirect stdout to keep a report; warnings go to stderr. Game feeds are reused
-in memory within a process and are never written to disk. Input hashes help identify feed changes
+in memory within a process and are never written to disk. Input hashes include source URLs, so
+switching API hosts changes them even when the game data is identical. They help identify feed changes
 between runs; they do not preserve the data or provide an automatic baseline comparison.
 The current audit does not establish complete rule coverage or visual basketball plausibility.
 

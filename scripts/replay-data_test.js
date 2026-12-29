@@ -811,7 +811,8 @@ Deno.test("an explicit ID loads game feeds and both season rosters from the back
 	globalThis.fetch = (url) => {
 		requests.push(String(url));
 		if (/\/(roster|players)\//.test(String(url))) {
-			return loadFeed(String(url).split(".deno.net/")[1]).then((roster) => Response.json(roster));
+			const { pathname, search } = new URL(url);
+			return loadFeed(pathname.slice(1) + search).then((feed) => Response.json(feed));
 		}
 		return Promise.resolve(Response.json(String(url).includes("boxscore/") ? boxscore : playByPlay));
 	};
@@ -819,7 +820,7 @@ Deno.test("an explicit ID loads game feeds and both season rosters from the back
 		const game = await loadReplayData("0022600094");
 		assert(game.gameId === "0022600094", "wrong backend game");
 		assert(
-			requests.length === 6 && requests.every((url) => url.startsWith("https://hoops-replay.tehes.deno.net/")),
+			requests.length === 6 && requests.every((url) => url.startsWith("https://nba-spielplan.tehes.workers.dev/")),
 			"explicit ID must use the backend only",
 		);
 		assert(checkReplay(game).errors.length === 0, "normalized backend feeds failed validation");
@@ -837,7 +838,8 @@ Deno.test("WNBA feeds use their league, teams, season and ten-minute quarters", 
 	globalThis.fetch = (url) => {
 		requests.push(String(url));
 		if (/\/(roster|players)\//.test(String(url))) {
-			return loadFeed(String(url).split(".deno.net/")[1]).then((roster) => Response.json(roster));
+			const { pathname, search } = new URL(url);
+			return loadFeed(pathname.slice(1) + search).then((feed) => Response.json(feed));
 		}
 		return Promise.resolve(Response.json(String(url).includes("boxscore/") ? boxscore : playByPlay));
 	};

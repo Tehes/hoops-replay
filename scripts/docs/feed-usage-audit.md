@@ -225,7 +225,7 @@ Abdeckung, keine vollständig ignorierte Jumpballinformation.
 
 ## Quellen und Reproduktion
 
-- Backend-Routen und Uniform-Filter: [api/main.js](../../api/main.js).
+- Die damaligen Backend-Routen und Uniform-Filter stehen in [api/main.js zum Prüfzeitpunkt](https://github.com/Tehes/hoops-replay/blob/10e6b5689e45e4561b0d3b7f84e50711c176abb5/api/main.js).
 - Aufnahme/Verwerfen von Feldern: [replay-data.js](../../js/replay-data.js).
 - Rollen/Profile: [replay-profiles.js](../../js/replay-profiles.js).
 - Ereignisverknüpfung, Transition, Foul-/Jumpball-/Ereignisanimation:
@@ -238,8 +238,10 @@ Abdeckung, keine vollständig ignorierte Jumpballinformation.
   Die Dokumentation ist als Draft gekennzeichnet und verwendet teils andere Schreibweisen als
   die tatsächlich gelieferten CDN-Daten; der Audit verwendet beobachtete Feedwerte.
 
-Quellbasis: `https://hoops-replay.tehes.deno.net`, Requests mit
-`Origin: http://127.0.0.1:5500`. Pro Liga `/schedule?league=nba|wnba` lesen, alle games mit
+Der ursprüngliche Audit nutzte das damalige Deno-Deploy-Backend. Für eine Wiederholung den
+[gemeinsamen Worker](https://github.com/Tehes/nba-spielplan/blob/master/api/README.md#hoops-replay)
+unter `https://nba-spielplan.tehes.workers.dev` mit `Origin: http://127.0.0.1:5500` verwenden.
+Pro Liga `/schedule?league=nba|wnba` lesen, alle games mit
 `gameStatus === 3` wählen und `/playbyplay/GAME_ID?league=...` vollständig inventarisieren.
 Für die Boxscore-Stichprobe abgeschlossene Spiele nach gameDateTimeUTC sortieren und zwölf
 Indexpositionen `round(i * (n - 1) / 11)`, i=0…11, wählen. Profil-/Uniform-Stichprobe verwendet
